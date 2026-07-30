@@ -20,6 +20,7 @@ const navLinks = [
   { href: "/about", label: "О компании" },
   { href: "/corporate", label: "Корпоративным клиентам" },
   { href: "/configurator", label: "Конфигуратор" },
+  { href: "/cases", label: "Кейсы" },
   { href: "/blog", label: "Блог" },
   { href: "/contacts", label: "Контакты" },
 ];

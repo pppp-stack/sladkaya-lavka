@@ -687,6 +687,78 @@ async function main() {
   }
   console.log(`OK ${blogPosts.length} blog posts`);
 
+  const demoCases = [
+    {
+      slug: "romashka-ny",
+      companyName: 'ООО «Ромашка»',
+      logoUrl: "/images/placeholder.svg",
+      showLogo: true,
+      giftCount: 300,
+      occasion: "Новый год",
+      deadlineLabel: "5 дней",
+      photos: ["/images/hero-gift.jpg", "/images/hero-corporate.jpg", "/images/constructor-hero.jpg"],
+      task: "Подготовить 300 новогодних подарков для сотрудников.",
+      solution: 'Набор «Ностальгия 90-х» с фирменной открыткой.',
+      result: "Все подарки были доставлены за 5 дней.",
+      sortOrder: 1,
+      isPublished: true,
+    },
+    {
+      slug: "sever-partners",
+      companyName: "АО «Север Партнёры»",
+      logoUrl: null,
+      showLogo: false,
+      giftCount: 120,
+      occasion: "23 февраля",
+      deadlineLabel: "7 дней",
+      photos: ["/images/hero-corporate.jpg", "/images/hero-mockup.jpg"],
+      task: "Закрыть поздравление партнёров и полевых сотрудников без сложной логистики.",
+      solution: "Корпоративный стандартный набор + единая брендированная карточка.",
+      result: "Доставка в 4 города в согласованный слот, без доработок по комплектации.",
+      sortOrder: 2,
+      isPublished: true,
+    },
+    {
+      slug: "sunny-kids",
+      companyName: "Сеть садов «Солнышко»",
+      logoUrl: "/images/placeholder.svg",
+      showLogo: true,
+      giftCount: 450,
+      occasion: "Выпускной / конец года",
+      deadlineLabel: "10 дней",
+      photos: ["/images/hero-gift.jpg", "/images/constructor-hero.jpg"],
+      task: "Подарки воспитателям и сотрудникам сети — единый стиль, разный бюджет по ролям.",
+      solution: "Два уровня наборов: мини-комплимент и расширенный ретро-бокс.",
+      result: "Заказ выполнен в срок, повторный заказ на новый учебный год.",
+      sortOrder: 3,
+      isPublished: true,
+    },
+  ];
+
+  for (const item of demoCases) {
+    await prisma.clientCase.upsert({
+      where: { slug: item.slug },
+      update: item,
+      create: item,
+    });
+  }
+  console.log(`OK ${demoCases.length} client cases`);
+
+  const bannerCount = await prisma.promoBanner.count();
+  if (bannerCount === 0) {
+    await prisma.promoBanner.create({
+      data: {
+        text: "🎄 Принимаем новогодние заказы до 15 декабря",
+        isActive: true,
+        publishAt: new Date(),
+        endsAt: new Date("2026-12-15T23:59:59"),
+      },
+    });
+    console.log("OK promo banner");
+  } else {
+    console.log("OK promo banners (existing)");
+  }
+
   console.log("Seed completed");
 }
 

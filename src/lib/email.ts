@@ -24,9 +24,15 @@ function formatRub(n: number): string {
 }
 
 async function sendMail(opts: {
+  to?: string;
   subject: string;
   html: string;
   replyTo?: string;
+  attachments?: Array<{
+    filename: string;
+    content: Buffer;
+    contentType?: string;
+  }>;
 }): Promise<void> {
   const adminEmail =
     process.env.ADMIN_EMAIL || "aleksey.the.first@gmail.com";
@@ -34,11 +40,13 @@ async function sendMail(opts: {
   const host = process.env.SMTP_HOST;
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
+  const to = opts.to || adminEmail;
 
   if (!host || !user || !pass) {
     console.log("[email] SMTP not configured — preview:", {
-      to: adminEmail,
+      to,
       subject: opts.subject,
+      attachments: opts.attachments?.map((a) => a.filename),
     });
     return;
   }
@@ -52,10 +60,11 @@ async function sendMail(opts: {
 
   await transporter.sendMail({
     from,
-    to: adminEmail,
+    to,
     replyTo: opts.replyTo,
     subject: opts.subject,
     html: opts.html,
+    attachments: opts.attachments,
   });
 }
 
@@ -141,6 +150,48 @@ export async function sendConfiguratorLeadEmail(data: {
     html: `
       <h2>Новая заявка с конфигуратора</h2>
       <table style="width:100%;border-collapse:collapse">${rows}</table>
+    `,
+  });
+}
+
+export async function sendLeadMagnetToUser(opts: {
+  name: string;
+  email: string;
+  pdf: Buffer;
+  pdfName: string;
+}): Promise<void> {
+  await sendMail({
+    to: opts.email,
+    subject: "Ваш PDF: 10 идей корпоративных подарков — Сладкая лавка",
+    html: `
+      <p>Здравствуйте${opts.name ? `, ${opts.name}` : ""}!</p>
+      <p>Спасибо за интерес. Во вложении — PDF «10 идей корпоративных подарков, которые сотрудники действительно запоминают».</p>
+      <p>Готовы подобрать набор под ваш бюджет? <a href="https://sladkaya-lavka.vercel.app/configurator">Конфигуратор</a></p>
+      <p>— команда «Сладкая лавка»</p>
+    `,
+    attachments: [
+      {
+        filename: opts.pdfName,
+        content: opts.pdf,
+        contentType: "application/pdf",
+      },
+    ],
+  });
+}
+
+export async function sendLeadMagnetAdminEmail(opts: {
+  name: string;
+  email: string;
+  source: string;
+}): Promise<void> {
+  await sendMail({
+    subject: "[Сладкая лавка] Скачивание лид-магнита",
+    replyTo: opts.email,
+    html: `
+      <h2>Новое скачивание PDF</h2>
+      <p><strong>Имя:</strong> ${opts.name}</p>
+      <p><strong>Email:</strong> ${opts.email}</p>
+      <p><strong>Источник:</strong> ${opts.source}</p>
     `,
   });
 }

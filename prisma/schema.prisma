@@ -247,3 +247,41 @@ model TelegramSubscriber {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+model ClientCase {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  companyName   String
+  logoUrl       String?
+  showLogo      Boolean  @default(true)
+  giftCount     Int
+  occasion      String
+  deadlineLabel String
+  photos        String[]
+  task          String   @db.Text
+  solution      String   @db.Text
+  result        String   @db.Text
+  sortOrder     Int      @default(0)
+  isPublished   Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model PromoBanner {
+  id        String    @id @default(cuid())
+  text      String
+  isActive  Boolean   @default(false)
+  publishAt DateTime?
+  endsAt    DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model LeadMagnetDownload {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  name      String
+  email     String
+  source    String
+  pdfName   String
+}

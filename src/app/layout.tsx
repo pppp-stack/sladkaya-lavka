@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
 import { Toaster } from "sonner";
 import { SiteShell } from "@/components/layout/site-shell";
+import { getActivePromoBanner } from "@/lib/marketing";
 import "./globals.css";
 
 const nunito = Nunito({
@@ -28,17 +29,25 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  let promoBanner: { id: string; text: string } | null = null;
+  try {
+    const banner = await getActivePromoBanner();
+    if (banner) promoBanner = { id: banner.id, text: banner.text };
+  } catch {
+    promoBanner = null;
+  }
+
   return (
     <html lang="ru">
       <body
         className={`${nunito.variable} flex min-h-screen flex-col font-sans antialiased`}
       >
-        <SiteShell>{children}</SiteShell>
+        <SiteShell promoBanner={promoBanner}>{children}</SiteShell>
         <Toaster
           position="top-right"
           richColors

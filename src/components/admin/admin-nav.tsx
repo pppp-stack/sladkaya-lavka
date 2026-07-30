@@ -11,6 +11,9 @@ import {
   BarChart3,
   LogOut,
   Sparkles,
+  Briefcase,
+  Megaphone,
+  Gift,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -23,6 +26,9 @@ const nav = [
   { href: "/admin/orders", label: "Заказы", icon: ShoppingCart },
   { href: "/admin/configurator", label: "Конфигуратор", icon: Sparkles },
   { href: "/admin/leads", label: "Заявки", icon: Inbox },
+  { href: "/admin/cases", label: "Кейсы", icon: Briefcase },
+  { href: "/admin/banners", label: "Акционные плашки", icon: Megaphone },
+  { href: "/admin/lead-magnet", label: "Лид-магнит", icon: Gift },
   { href: "/admin/blog", label: "Блог", icon: Newspaper },
   { href: "/admin/analytics", label: "Аналитика", icon: BarChart3 },
 ];

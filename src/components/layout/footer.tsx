@@ -17,6 +17,7 @@ const footerLinks = [
     links: [
       { href: "/about", label: "О компании" },
       { href: "/corporate", label: "Корпоративным" },
+      { href: "/cases", label: "Кейсы" },
       { href: "/blog", label: "Блог" },
       { href: "/contacts", label: "Контакты" },
     ],
