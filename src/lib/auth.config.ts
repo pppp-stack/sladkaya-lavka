@@ -1,11 +1,13 @@
 import type { NextAuthConfig } from "next-auth";
 
+// Edge-safe config used by middleware (no Node providers here).
 export const authConfig = {
   pages: {
     signIn: "/login",
   },
   providers: [],
   callbacks: {
+    // next-auth callback typings are loose across edge/node split
     async jwt({ token, user }: { token: Record<string, unknown>; user?: { id?: string; role?: string } }) {
       if (user) {
         token.id = user.id;
@@ -17,7 +19,15 @@ export const authConfig = {
       session,
       token,
     }: {
-      session: { user?: { id?: string; role?: string; email?: string | null; name?: string | null } };
+      session: {
+        expires: string;
+        user?: {
+          id?: string;
+          role?: string;
+          email?: string | null;
+          name?: string | null;
+        };
+      };
       token: Record<string, unknown>;
     }) {
       if (session.user) {
@@ -27,4 +37,4 @@ export const authConfig = {
       return session;
     },
   },
-} as NextAuthConfig;
+} as unknown as NextAuthConfig;

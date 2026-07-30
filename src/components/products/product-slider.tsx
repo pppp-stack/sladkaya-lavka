@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ProductCard, type ProductCardData } from "@/components/products/product-card";
 import { Button } from "@/components/ui/button";
