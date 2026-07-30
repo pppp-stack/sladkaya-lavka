@@ -55,7 +55,7 @@ const heroFeatures = [
 
 const promoCards = [
   {
-    href: "/constructor",
+    href: "/konstruktor",
     title: "Конструктор набора",
     text: "Соберите идеальный подарок из любимых сладостей 90-х",
     cta: "Собрать набор",

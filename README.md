@@ -107,7 +107,7 @@ public/           # uploads, invoices, exports
 | `/product/[slug]` | Карточка товара |
 | `/cart`, `/checkout` | Корзина и оформление |
 | `/quiz` | Подбор подарка |
-| `/constructor` | Конструктор набора |
+| `/konstruktor` | Конструктор набора |
 | `/corporate` | B2B и быстрая заявка |
 | `/account` | Личный кабинет |
 | `/admin` | Админ-панель |

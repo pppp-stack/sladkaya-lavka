@@ -56,7 +56,7 @@ export default function AboutPage() {
             <Link href="/catalog">Каталог</Link>
           </Button>
           <Button variant="outline" asChild>
-            <Link href="/constructor">Конструктор</Link>
+            <Link href="/konstruktor">Конструктор</Link>
           </Button>
           <Button variant="outline" asChild>
             <Link href="/corporate">Корпоративным</Link>

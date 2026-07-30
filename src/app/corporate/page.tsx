@@ -182,7 +182,7 @@ export default function CorporatePage() {
           description="Пройдите конфигуратор или соберите набор сами."
           primaryHref="/configurator"
           primaryLabel="Открыть конфигуратор"
-          secondaryHref="/constructor"
+          secondaryHref="/konstruktor"
           secondaryLabel="Конструктор"
         />
       </Container>

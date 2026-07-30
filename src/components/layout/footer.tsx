@@ -9,7 +9,7 @@ const footerLinks = [
     links: [
       { href: "/catalog", label: "Все наборы" },
       { href: "/configurator", label: "Конфигуратор" },
-      { href: "/constructor", label: "Конструктор" },
+      { href: "/konstruktor", label: "Конструктор" },
     ],
   },
   {
