@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <linearGradient id="sbg" x1="0" y1="0" x2="600" y2="600">
+      <stop stop-color="#FFE8ED"/>
+      <stop offset="1" stop-color="#FAF8F6"/>
+    </linearGradient>
+    <filter id="s" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#sbg)"/>
+  <circle cx="480" cy="120" r="80" fill="#E23B5A" opacity="0.15"/>
+  <g filter="url(#s)">
+    <ellipse cx="300" cy="280" rx="140" ry="90" fill="#E23B5A"/>
+    <ellipse cx="300" cy="280" rx="100" ry="60" fill="#fff" opacity="0.25"/>
+    <path d="M160 280 Q120 240 100 280 Q120 320 160 280" fill="#E23B5A" opacity="0.85"/>
+    <path d="M440 280 Q480 240 500 280 Q480 320 440 280" fill="#E23B5A" opacity="0.85"/>
+    <circle cx="260" cy="270" r="10" fill="#fff" opacity="0.5"/>
+    <circle cx="330" cy="290" r="8" fill="#fff" opacity="0.4"/>
+  </g>
+  <text x="300" y="430" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#1A1A1A">Барбарис</text>
+</svg>

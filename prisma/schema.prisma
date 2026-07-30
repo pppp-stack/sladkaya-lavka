@@ -1,0 +1,249 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum ClientType {
+  INDIVIDUAL
+  LEGAL
+}
+
+enum OrderStatus {
+  NEW
+  PROCESSING
+  INVOICE_SENT
+  SHIPPED
+  COMPLETED
+  CANCELLED
+}
+
+enum LeadType {
+  QUIZ
+  CORPORATE
+  QUICK_ORDER
+}
+
+enum LeadStatus {
+  NEW
+  PROCESSED
+}
+
+enum QuizLeadStatus {
+  NEW
+  CONTACTED
+  PROPOSAL_SENT
+  WON
+  LOST
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String?
+  phone        String?
+  company      String?
+  inn          String?
+  role         Role      @default(USER)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  accounts     Account[]
+  sessions     Session[]
+  orders       Order[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Product {
+  id               String      @id @default(cuid())
+  slug             String      @unique
+  name             String
+  shortDescription String
+  description      String      @db.Text
+  composition      String[]
+  price            Int
+  oldPrice         Int?
+  images           String[]
+  tags             String[]
+  isCorporate      Boolean     @default(false)
+  isKids           Boolean     @default(false)
+  isPopular        Boolean     @default(false)
+  isNew            Boolean     @default(false)
+  isHidden         Boolean     @default(false)
+  variants         Json?
+  stock            Int         @default(100)
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+  orderItems       OrderItem[]
+}
+
+model SweetItem {
+  id          String  @id @default(cuid())
+  name        String
+  description String
+  price       Int
+  image       String?
+  category    String
+  isAvailable Boolean @default(true)
+}
+
+model Order {
+  id             String      @id @default(cuid())
+  orderNumber    String      @unique
+  userId         String?
+  user           User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  clientType     ClientType  @default(INDIVIDUAL)
+  name           String
+  phone          String
+  email          String
+  company        String?
+  inn            String?
+  comment        String?     @db.Text
+  status         OrderStatus @default(NEW)
+  total          Int
+  invoicePdfPath String?
+  adminComment   String?     @db.Text
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  items          OrderItem[]
+}
+
+model OrderItem {
+  id                String  @id @default(cuid())
+  orderId           String
+  order             Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId         String?
+  product           Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  customName        String?
+  customComposition Json?
+  quantity          Int
+  price             Int
+}
+
+model Lead {
+  id        String     @id @default(cuid())
+  type      LeadType
+  payload   Json
+  name      String?
+  phone     String?
+  email     String?
+  company   String?
+  status    LeadStatus @default(NEW)
+  createdAt DateTime   @default(now())
+}
+
+model BlogPost {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  title       String
+  excerpt     String
+  content     String    @db.Text
+  coverImage  String?
+  published   Boolean   @default(false)
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Review {
+  id          String   @id @default(cuid())
+  author      String
+  text        String   @db.Text
+  company     String?
+  rating      Int
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model FaqItem {
+  id          String  @id @default(cuid())
+  question    String
+  answer      String  @db.Text
+  sortOrder   Int     @default(0)
+  isPublished Boolean @default(true)
+}
+
+model QuizLead {
+  id                     String         @id @default(cuid())
+  createdAt              DateTime       @default(now())
+  updatedAt              DateTime       @updatedAt
+  name                   String
+  phone                  String
+  company                String
+  email                  String
+  recipientType          String
+  occasion               String
+  employeeCount          String
+  budget                 String
+  needLogo               String
+  needCard               String
+  needDelivery           String
+  deadline               String
+  status                 QuizLeadStatus @default(NEW)
+  estimatedBudgetMin     Int?
+  estimatedBudgetMax     Int?
+  recommendedProductIds  String[]
+  adminComment           String?        @db.Text
+  sessionId              String?
+}
+
+model QuizAnalyticsEvent {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  type      String
+  sessionId String?
+  step      Int?
+  meta      Json?
+}
+
+model TelegramSubscriber {
+  id        String   @id @default(cuid())
+  chatId    String   @unique
+  username  String?
+  firstName String?
+  lastName  String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

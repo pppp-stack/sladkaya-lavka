@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7E8EC"/>
+      <stop offset="0.45" stop-color="#F3D4DC"/>
+      <stop offset="1" stop-color="#E8C4B8"/>
+    </linearGradient>
+    <linearGradient id="candy" x1="200" y1="200" x2="600" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E23B5A"/>
+      <stop offset="1" stop-color="#F07167"/>
+    </linearGradient>
+    <linearGradient id="wrap" x1="120" y1="360" x2="680" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF8F5"/>
+      <stop offset="1" stop-color="#F0E2DC"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="140" cy="160" r="48" fill="#E23B5A" opacity="0.18"/>
+  <circle cx="680" cy="220" r="70" fill="#F07167" opacity="0.16"/>
+  <circle cx="620" cy="820" r="90" fill="#E23B5A" opacity="0.12"/>
+  <ellipse cx="400" cy="520" rx="210" ry="120" fill="url(#wrap)"/>
+  <path d="M190 520c40-90 90-140 210-140s170 50 210 140c-40 90-90 140-210 140s-170-50-210-140Z" fill="url(#candy)" opacity="0.92"/>
+  <path d="M250 520c28-58 62-90 150-90s122 32 150 90c-28 58-62 90-150 90s-122-32-150-90Z" fill="#fff" opacity="0.22"/>
+  <path d="M120 470c30-20 55-10 70 20-25 18-55 22-70-20Z" fill="#F8E9E4"/>
+  <path d="M680 470c-30-20-55-10-70 20 25 18 55 22 70-20Z" fill="#F8E9E4"/>
+  <path d="M120 570c30 20 55 10 70-20-25-18-55-22-70 20Z" fill="#EED9D2"/>
+  <path d="M680 570c-30 20-55 10-70-20 25-18 55-22 70 20Z" fill="#EED9D2"/>
+  <circle cx="330" cy="360" r="18" fill="#fff" opacity="0.55"/>
+  <circle cx="470" cy="680" r="14" fill="#fff" opacity="0.4"/>
+  <path d="M360 300c20-40 60-40 80 0" stroke="#E23B5A" stroke-width="8" stroke-linecap="round" opacity="0.35"/>
+</svg>
