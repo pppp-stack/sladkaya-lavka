@@ -22,13 +22,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { formatPrice } from "@/lib/utils";
 import type { ProductSort } from "@/actions/catalog";
-
-const HOLIDAY_TAGS = [
-  "новый год",
-  "23 февраля",
-  "8 марта",
-  "выпускной",
-] as const;
+import { PRODUCT_CATEGORIES } from "@/lib/categories";
 
 type FiltersState = {
   q: string;
@@ -167,9 +161,9 @@ export function CatalogClient({
             </div>
 
             <div className="space-y-3">
-              <Label>Повод</Label>
+              <Label>Категории</Label>
               <div className="flex flex-wrap gap-2">
-                {HOLIDAY_TAGS.map((tag) => {
+                {PRODUCT_CATEGORIES.map((tag) => {
                   const active = filters.tags.includes(tag);
                   return (
                     <button

@@ -11,6 +11,7 @@
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
     "db:setup": "prisma db push && tsx prisma/seed.ts",
+    "db:import-photos": "tsx --env-file=.env scripts/import-catalog-products.ts",
     "postinstall": "prisma generate",
     "telegram:poll": "tsx --env-file=.env scripts/telegram-poll.ts",
     "telegram:webhook": "tsx --env-file=.env scripts/set-telegram-webhook.ts"
