@@ -21,6 +21,7 @@ const navLinks = [
   { href: "/corporate", label: "Корпоративным клиентам" },
   { href: "/configurator", label: "Конфигуратор" },
   { href: "/cases", label: "Кейсы" },
+  { href: "/reviews", label: "Отзывы" },
   { href: "/blog", label: "Блог" },
   { href: "/contacts", label: "Контакты" },
 ];
@@ -43,7 +44,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-white/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/90 backdrop-blur-xl">
       <Container className="flex h-[4.25rem] items-center justify-between gap-4 lg:h-[5rem]">
         <div className="flex items-center gap-3">
           <Link href="/" className="group flex items-center gap-2">
@@ -132,7 +133,7 @@ export function Header() {
         />
         <aside
           className={cn(
-            "absolute right-0 top-0 flex h-full w-[min(100%,20rem)] flex-col bg-white shadow-xl transition-transform duration-300",
+            "absolute right-0 top-0 flex h-full w-[min(100%,20rem)] flex-col bg-card shadow-xl transition-transform duration-300",
             open ? "translate-x-0" : "translate-x-full",
           )}
         >

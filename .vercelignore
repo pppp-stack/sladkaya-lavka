@@ -1,0 +1,8 @@
+.pgdata
+.agents
+.next
+.git
+*.md
+skills-lock.json
+.env*
+!.env.example

@@ -34,6 +34,9 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const raw = process.env.NEXT_PUBLIC_SITE_THEME;
+  const theme = raw === "apple" || raw === "dark" ? "apple" : "light";
+
   let promoBanner: { id: string; text: string } | null = null;
   try {
     const banner = await getActivePromoBanner();
@@ -43,14 +46,15 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang="ru">
+    <html lang="ru" data-theme={theme}>
       <body
-        className={`${nunito.variable} flex min-h-screen flex-col font-sans antialiased`}
+        className={`${nunito.variable} flex min-h-screen flex-col bg-background font-sans text-foreground antialiased`}
       >
         <SiteShell promoBanner={promoBanner}>{children}</SiteShell>
         <Toaster
           position="top-right"
           richColors
+          theme="light"
           closeButton
           toastOptions={{ className: "font-sans" }}
         />

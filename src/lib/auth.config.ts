@@ -5,6 +5,7 @@ export const authConfig = {
   pages: {
     signIn: "/login",
   },
+  trustHost: true,
   providers: [],
   callbacks: {
     // next-auth callback typings are loose across edge/node split

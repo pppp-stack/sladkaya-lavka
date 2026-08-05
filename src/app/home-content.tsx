@@ -135,7 +135,7 @@ function HeroVisual() {
       <motion.div style={{ x: floatX, y: floatY }} className="absolute inset-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/hero-mockup.jpg"
+          src="/images/hero-mockup.jpg?v=20260805c"
           alt="Подарочный набор сладостей из 90-х"
           className="absolute inset-0 h-full w-full rounded-[2rem] object-cover shadow-[0_30px_80px_rgba(255,77,141,0.18)]"
         />
@@ -378,6 +378,13 @@ export function HomeContent({
               ) : (
                 <p className="mt-6 text-muted-foreground">Скоро появятся отзывы</p>
               )}
+              <Button
+                asChild
+                variant="ghost"
+                className="mt-6 rounded-full px-0 font-bold text-accent"
+              >
+                <Link href="/reviews">Все отзывы</Link>
+              </Button>
             </div>
           </FadeIn>
 

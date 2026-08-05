@@ -91,15 +91,28 @@ export async function loginUser(
   }
 
   try {
-    await signIn("credentials", {
+    const result = await signIn("credentials", {
       email: parsed.data.email.trim().toLowerCase(),
       password: parsed.data.password,
       redirect: false,
     });
+
+    if (result && typeof result === "object" && "error" in result && result.error) {
+      return { success: false, error: "Неверный email или пароль" };
+    }
+
     return { success: true };
   } catch (err) {
     if (err instanceof AuthError) {
       return { success: false, error: "Неверный email или пароль" };
+    }
+    // Auth.js / Next.js могут бросить redirect — для redirect:false это всё равно успех
+    const digest =
+      err && typeof err === "object" && "digest" in err
+        ? String((err as { digest?: unknown }).digest)
+        : "";
+    if (digest.startsWith("NEXT_REDIRECT")) {
+      return { success: true };
     }
     throw err;
   }

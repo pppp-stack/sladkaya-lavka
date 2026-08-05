@@ -18,6 +18,121 @@
   --radius: 1.25rem;
 }
 
+/*
+  Apple / admin mono (NEXT_PUBLIC_SITE_THEME=apple)
+  White canvas + charcoal accents from admin (#111114)
+*/
+html[data-theme="apple"] {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #1d1d1f;
+  --muted: #f5f5f7;
+  --muted-foreground: #6e6e73;
+  --accent: #111114;
+  --accent-foreground: #ffffff;
+  --accent-soft: #f5f5f7;
+  --border: #d2d2d7;
+  --card: #ffffff;
+  --ring: #111114;
+  --promo-purple: #f5f5f7;
+  --promo-green: #f5f5f7;
+  --promo-blue: #f5f5f7;
+  --promo-lilac: #f5f5f7;
+  --radius: 0.95rem;
+}
+
+html[data-theme="apple"] body {
+  background-color: #ffffff;
+  background-image: none;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Text",
+    "Segoe UI",
+    var(--font-nunito),
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.011em;
+}
+
+html[data-theme="apple"] h1,
+html[data-theme="apple"] h2,
+html[data-theme="apple"] h3,
+html[data-theme="apple"] h4,
+html[data-theme="apple"] .font-display {
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Display",
+    "Segoe UI",
+    var(--font-nunito),
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+html[data-theme="apple"] .rounded-full {
+  border-radius: 980px;
+}
+
+html[data-theme="apple"] .rounded-\[1\.5rem\],
+html[data-theme="apple"] .rounded-\[1\.75rem\],
+html[data-theme="apple"] .rounded-\[2rem\],
+html[data-theme="apple"] .rounded-\[2\.5rem\] {
+  border-radius: 1.1rem;
+}
+
+/* Soften leftover pink glow utilities */
+html[data-theme="apple"] .shadow-\[0_12px_30px_rgba\(255\,77\,141\,0\.35\)\],
+html[data-theme="apple"] .shadow-\[0_30px_80px_rgba\(255\,77\,141\,0\.18\)\],
+html[data-theme="apple"] .shadow-\[0_20px_60px_rgba\(255\,77\,141\,0\.08\)\],
+html[data-theme="apple"] .shadow-\[0_8px_30px_rgba\(255\,77\,141\,0\.06\)\],
+html[data-theme="apple"] .hover\:shadow-\[0_16px_40px_rgba\(255\,77\,141\,0\.12\)\]:hover {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+html[data-theme="apple"] .text-accent {
+  color: #111114;
+}
+
+html[data-theme="apple"] .bg-accent {
+  background-color: #111114;
+}
+
+html[data-theme="apple"] .hover\:bg-accent:hover,
+html[data-theme="apple"] .hover\:bg-accent\/90:hover {
+  background-color: #2a2a2e !important;
+}
+
+html[data-theme="apple"] .bg-accent-soft,
+html[data-theme="apple"] .bg-accent-soft\/40,
+html[data-theme="apple"] .bg-accent-soft\/50,
+html[data-theme="apple"] .bg-accent-soft\/60,
+html[data-theme="apple"] .bg-accent-soft\/80,
+html[data-theme="apple"] .from-accent-soft\/40,
+html[data-theme="apple"] .from-accent-soft\/50,
+html[data-theme="apple"] .from-accent-soft\/80 {
+  --tw-gradient-from: #f5f5f7 !important;
+  background-color: #f5f5f7 !important;
+}
+
+html[data-theme="apple"] .border-accent,
+html[data-theme="apple"] .border-accent\/15,
+html[data-theme="apple"] .border-accent\/20,
+html[data-theme="apple"] .hover\:border-accent:hover,
+html[data-theme="apple"] .hover\:text-accent:hover {
+  border-color: #111114 !important;
+  color: #111114;
+}
+
+html[data-theme="apple"] .ring-accent,
+html[data-theme="apple"] .focus-visible\:ring-ring:focus-visible {
+  --tw-ring-color: #111114;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
